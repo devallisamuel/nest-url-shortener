@@ -10,5 +10,5 @@ export const  getDbOptions = (config: ConfigService): DataSourceOptions => ({
   password: String(config.get<string>('DB_PASSWORD')),
   database: config.get<string>('DB_NAME'),
   entities: [UrlShortenerEntity],
-  migrations: [__dirname + '/migrations/*{.ts,.js}'],
+  migrations: [__dirname + '/../migrations/*{.ts,.js}'],
 });
