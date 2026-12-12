@@ -1,5 +1,4 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
-
 @Entity('url_shortener')
 export class UrlShortenerEntity {
   @PrimaryGeneratedColumn('uuid')

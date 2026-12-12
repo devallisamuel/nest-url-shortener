@@ -3,20 +3,33 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
 describe('AppController', () => {
-  let appController: AppController;
+  let controller: AppController;
+  const service = { getUrl: jest.fn(), createUrl: jest.fn() };
 
   beforeEach(async () => {
+    jest.resetAllMocks();
     const app: TestingModule = await Test.createTestingModule({
       controllers: [AppController],
-      providers: [AppService],
+      providers: [{ provide: AppService, useValue: service }],
     }).compile();
 
-    appController = app.get<AppController>(AppController);
+    controller = app.get(AppController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
-    });
+  it('getUrl delegates to the service', async () => {
+    service.getUrl.mockResolvedValue('https://example.com');
+
+    await expect(controller.getUrl('abc1234')).resolves.toBe(
+      'https://example.com',
+    );
+    expect(service.getUrl).toHaveBeenCalledWith('abc1234');
+  });
+
+  it('createUrl delegates to the service', async () => {
+    service.createUrl.mockResolvedValue('abc1234');
+    const dto = { url: 'https://example.com' };
+
+    await expect(controller.createUrl(dto as any)).resolves.toBe('abc1234');
+    expect(service.createUrl).toHaveBeenCalledWith(dto);
   });
 });

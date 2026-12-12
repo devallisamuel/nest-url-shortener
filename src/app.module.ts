@@ -4,7 +4,7 @@ import { AppService } from './app.service';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UrlShortenerEntity } from './entity/url-shortener.entity';
-
+import { getDbOptions } from './config/db.config';
 
 @Module({
   imports: [
@@ -13,16 +13,11 @@ import { UrlShortenerEntity } from './entity/url-shortener.entity';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        type: 'postgres',
-        host: config.get<string>('DB_HOST', 'localhost'),
-        port: config.get<number>('DB_PORT', 5432),
-        username: config.get<string>('DB_USERNAME'),
-        password: config.get<string>('DB_PASSWORD'),
-        database: config.get<string>('DB_NAME'),
-        synchronize: true,
-        entities:[UrlShortenerEntity]
+        ...getDbOptions(config),
+        synchronize: false,
       }),
     }),
+    TypeOrmModule.forFeature([UrlShortenerEntity]),
   ],
   controllers: [AppController],
   providers: [AppService],
