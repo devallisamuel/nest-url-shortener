@@ -1,6 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { getRepositoryToken } from '@nestjs/typeorm';
+import { getRepositoryToken } from './test-utils/nestjs-typeorm.mock';
 import { AppService } from './app.service';
 import { UrlShortenerEntity } from './entity/url-shortener.entity';
 
@@ -58,22 +58,25 @@ describe('AppService', () => {
 
   describe('createUrl', () => {
     it('generates a 7-char url-safe code when none is supplied', async () => {
-      repo.create.mockImplementation((dto) => dto);
-      repo.save.mockImplementation(async (row) => row);
+      repo.create.mockImplementation((dto: object) => dto);
+      repo.save.mockImplementation((row: object) => Promise.resolve(row));
 
       const code = await service.createUrl({
         url: 'https://example.com',
-      } as any);
+      });
 
       expect(code).toMatch(/^[A-Za-z0-9_-]{7}$/);
       expect(repo.save).toHaveBeenCalledWith(
-        expect.objectContaining({ url: 'https://example.com', short_code: code }),
+        expect.objectContaining({
+          url: 'https://example.com',
+          short_code: code,
+        }),
       );
     });
 
     it('keeps a supplied short code', async () => {
-      repo.create.mockImplementation((dto) => dto);
-      repo.save.mockImplementation(async (row) => row);
+      repo.create.mockImplementation((dto: object) => dto);
+      repo.save.mockImplementation((row: object) => Promise.resolve(row));
 
       const code = await service.createUrl({
         url: 'https://example.com',
@@ -84,11 +87,11 @@ describe('AppService', () => {
     });
 
     it('throws BadRequestException when saving fails', async () => {
-      repo.create.mockImplementation((dto) => dto);
+      repo.create.mockImplementation((dto: object) => dto);
       repo.save.mockRejectedValue(new Error('duplicate key'));
 
       await expect(
-        service.createUrl({ url: 'https://example.com' } as any),
+        service.createUrl({ url: 'https://example.com' }),
       ).rejects.toBeInstanceOf(BadRequestException);
     });
   });

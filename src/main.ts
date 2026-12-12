@@ -5,13 +5,13 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-    app.useGlobalPipes(
-      new ValidationPipe({
-        whitelist: true, // Strips properties that do not have decorators
-        forbidNonWhitelisted: false, // Throws an error if unknown properties are sent
-        transform: true, // Automatically transforms payloads to DTO instances
-      }),
-    );
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true, // Strips properties that do not have decorators
+      forbidNonWhitelisted: false, // Throws an error if unknown properties are sent
+      transform: true, // Automatically transforms payloads to DTO instances
+    }),
+  );
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('URL Shortener API')
@@ -26,4 +26,4 @@ async function bootstrap() {
 
   await app.listen(process.env.PORT ?? 3000);
 }
-bootstrap();
+void bootstrap();

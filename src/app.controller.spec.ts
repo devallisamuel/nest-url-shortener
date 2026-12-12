@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { CreateUrlDto } from './dto/create-url.dto';
 
 describe('AppController', () => {
   let controller: AppController;
@@ -29,7 +30,9 @@ describe('AppController', () => {
     service.createUrl.mockResolvedValue('abc1234');
     const dto = { url: 'https://example.com' };
 
-    await expect(controller.createUrl(dto as any)).resolves.toBe('abc1234');
+    await expect(controller.createUrl(dto as CreateUrlDto)).resolves.toBe(
+      'abc1234',
+    );
     expect(service.createUrl).toHaveBeenCalledWith(dto);
   });
 });

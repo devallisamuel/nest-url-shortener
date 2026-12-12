@@ -1,8 +1,6 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-export class CreateUrlShortenerAndSeed1765500000000
-  implements MigrationInterface
-{
+export class CreateUrlShortenerAndSeed1765500000000 implements MigrationInterface {
   name = 'CreateUrlShortenerAndSeed1765500000000';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
